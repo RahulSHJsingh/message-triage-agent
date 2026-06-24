@@ -1,0 +1,87 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    // ── Live demo: VS Code prompts you to type the message ─────────────────
+    {
+      "name": "🔴 Triage: type a message",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/triage.py",
+      "args": ["--id", "${input:messageId}", "--text", "${input:messageText}", "--pretty"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+
+    // ── Run all 6 spec messages at once ────────────────────────────────────
+    {
+      "name": "🟡 Triage: demo (all 6 samples)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/triage.py",
+      "args": ["--demo", "--pretty"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+
+    // ── Classify from example_input.json ───────────────────────────────────
+    {
+      "name": "🟢 Triage: from file",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/triage.py",
+      "args": ["--file", "example_input.json", "--pretty"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+
+    // ── Batch all 6 samples with progress ─────────────────────────────────
+    {
+      "name": "📦 Batch triage (all samples)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/batch_triage.py",
+      "args": ["--pretty", "--verbose"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+
+    // ── FastAPI server — opens at localhost:8000/docs ──────────────────────
+    {
+      "name": "🌐 API server (uvicorn)",
+      "type": "python",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["api:app", "--reload", "--port", "8000"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+
+    // ── Run all tests (no API key needed) ─────────────────────────────────
+    {
+      "name": "🧪 Run all tests (pytest)",
+      "type": "python",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+
+  ],
+
+  // ── Input prompts for the live-demo config ────────────────────────────────
+  "inputs": [
+    {
+      "id": "messageId",
+      "type": "promptString",
+      "description": "Message ID",
+      "default": "msg-live"
+    },
+    {
+      "id": "messageText",
+      "type": "promptString",
+      "description": "Paste the support message here"
+    }
+  ]
+}
